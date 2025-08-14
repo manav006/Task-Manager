@@ -1,0 +1,243 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 4px;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+.open-sans {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 4px;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+.body {
+  position: relative; 
+  /* background-color: black; */
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; 
+}
+
+.bg-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: -1; 
+}
+
+.container {
+  background-color: rgba(0, 0, 0, 0.7); 
+  height: 90vh;
+  width: 65vw;
+  border-radius: 22px;
+  position: relative;
+  z-index: 1; 
+  border: 2px solid rgb(136, 62, 62);
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.boxes{
+  color: white;
+}
+.input{
+  height: 20px;
+  width: 47vw;
+}
+.upper{
+  height: 13%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 7px;
+}
+.lower{
+  height: 85%;
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+   overflow-y: auto; 
+  overflow-wrap: anywhere;
+  background-color: rgba(219, 203, 203, 0.13); 
+  border-radius: 14px;
+}
+.lower::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 100, 100, 0.5);
+  border-radius: 4px;
+}
+.lower::-webkit-scrollbar {
+  width: 6px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 40px; 
+  padding: 10px;
+}
+.upper-check{
+  color: white;
+  display: flex;
+  gap: 10px;
+}
+.upper-lower{
+  display: flex;
+  gap: 10px;
+}
+button{
+  /* background-color: rgb(192, 59, 59);
+  padding: 4px;
+  border-radius: 5px;
+  color: white; */
+  background: linear-gradient(135deg, #2f3436, #7f97aa);
+  color: white;
+  border: none;
+  padding: 6px 14px;     
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+  overflow:hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(166, 193, 238, 0.4);
+}
+.upper-upper{
+  display: flex;
+  gap: 20px;
+  
+}
+.input{
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(200, 200, 200, 0.3);
+  color: white;
+  backdrop-filter: blur(5px);
+  outline: none;
+  padding: 10px;
+  font-size: larger;
+}
+
+.check-box {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(200, 200, 200, 0.5);
+  border-radius: 4px;
+  background-color: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.check-box:checked {
+  background-color: rgba(168, 184, 195, 0.8);
+  border-color: rgba(168, 184, 195, 0.8);
+}
+
+.check-box::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  opacity: 0;
+  transform: scale(0.5) rotate(45deg);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.check-box:checked::after {
+  opacity: 1;
+  transform: scale(1) rotate(45deg);
+}
+.upper-upper{
+  display: flex;
+  flex-direction: column;
+  color: white;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+/* ---------- RESPONSIVE FIXES ---------- */
+@media (max-width: 768px) {
+  .container {
+    width: 90vw;
+    
+    padding: 15px;
+    gap: 20px;
+  }
+
+  .upper {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .input {
+    width: 80vw;
+    font-size: 16px;
+  }
+
+  .lower {
+    max-height: 60vh;
+    padding: 5px;
+  }
+
+  button {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 95vw;
+    border-radius: 14px;
+  }
+
+  .input {
+    width: 85vw;
+    font-size: 14px;
+  }
+
+  button {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+
+button {
+  white-space: nowrap; 
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 100%;
+}
